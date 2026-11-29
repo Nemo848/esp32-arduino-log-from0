@@ -102,7 +102,21 @@ Turning the potentiometer on GPIO 36 controls the LED on GPIO 22, and the voltag
 Raw: 3100 | Voltage: 2.50 V | LED: OFF
 
 
-## 08 — For Loop: Two Blinking LEDs (11/01/26)
+## 08 — Dimmable LED with Potentiometer (10/25/26)
+
+Turning the potentiometer on GPIO 33 smoothly dims and brightens the blue LED on GPIO 22 using PWM, and the brightness value prints to the Serial Monitor.
+
+**Concepts:** analogRead, analogWrite, PWM, scaling a range, float variables, pinMode, Serial.println, delay, LED + resistor
+
+### What I learned
+- The ESP32 analogRead gives values from 0 to 4095, but analogWrite expects 0 to 255, so I had to scale one range to the other
+- The scaling formula (255./4095.) * potVal turns the pot reading into a brightness value
+- The decimal points in 255. and 4095. make it use decimal math, so the result isn't rounded down to 0 like it would be with whole numbers
+- Storing the result in a float (LEDVal) keeps the brightness values smooth
+- Combined the potentiometer reading from earlier projects with analogWrite from the brightness test, so the knob controls how bright the LED is instead of just turning it on and off
+
+
+## 09 — For Loop: Two Blinking LEDs (11/01/26)
 
 Uses two for loops to blink a yellow LED on GPIO 23 (2 blinks) and a red LED on GPIO 22 (3 blinks) on the ESP32, repeating forever.
 
@@ -115,7 +129,7 @@ Uses two for loops to blink a yellow LED on GPIO 23 (2 blinks) and a red LED on 
 - One counter (j) can be reused for both loops since they run one after the other
 
 
-## 09 — Serial Input: User-Controlled Blinks (11/14/26)
+## 10 — Serial Input: User-Controlled Blinks (11/14/26)
 
 Type a number into the Serial Monitor and the red LED on GPIO 23 blinks that many times on the ESP32.
 
@@ -134,7 +148,7 @@ How many blinks do you want:
 3  → LED blinks 3 times
 
 
-## 10 — Serial Input: Buzzer Alarm (11/29/26)
+## 11 — Serial Input: Buzzer Alarm (11/29/26)
 
 Type a number into the Serial Monitor. If it's above 10, the buzzer on GPIO 13 sounds for 2 seconds and the ESP32 prints "Oh no, take cover!!". Otherwise it prints "You're safe...".
 
