@@ -132,5 +132,21 @@ Type a number into the Serial Monitor and the red LED on GPIO 23 blinks that man
 ### Example output
 How many blinks do you want:
 3  → LED blinks 3 times
+
+
+## 10 — Serial Input: Buzzer Alarm (11/29/26)
+
+Type a number into the Serial Monitor. If it's above 10, the buzzer on GPIO 13 sounds for 2 seconds and the ESP32 prints "Oh no, take cover!!". Otherwise it prints "You're safe...".
+
+**Concepts:** Serial.begin, Serial.println, Serial.available, Serial.parseInt, Serial.read, while loop, if/else, variables, pinMode, digitalWrite, delay, buzzer
+
+### What I learned
+- if/else lets the ESP32 choose between two outcomes based on what the user types
+- Serial.print and Serial.println can echo the user's input back so I can see what it read
+- Printing the prompt in setup() instead of loop() shows it once on startup
+
+### Debugging
+- Upload failed with "Wrong boot mode detected", fixed by holding the BOOT button while uploading
+- The prompt didn't show until I typed something because it printed before the Serial Monitor opened
 ----------------------------------------------------------------------------------
 
